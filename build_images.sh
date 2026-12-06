@@ -77,12 +77,17 @@ EOF
     docker buildx inspect --bootstrap
 fi
 
-for profile in $(docker compose config --profiles | sort); do
-    service="${profile#*-}"
-    docker_compose_build --profile "${profile}" build "${service}"
-done
+# build all images or only one
+if [ -z "$1" ]; then
+    for profile in $(docker compose config --profiles | sort); do
+        service="${profile#*-}"
+        docker_compose_build --profile "${profile}" build "${service}"
+    done
 
-docker_compose_build build
+    docker_compose_build build
+else
+    docker_compose_build build "$1"
+fi
 
 if [ -n "${CLEAN}" ]; then
     docker system prune --all --force
