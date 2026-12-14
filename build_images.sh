@@ -3,11 +3,12 @@
 set -e
 set -x
 
-BUILDX_IMAGE="${BUILDX_IMAGE:-moby/buildkit:v0.34.0}" # https://hub.docker.com/r/moby/buildkit/tags
-BUILDER_MAX_PARALLELISM="${BUILDER_MAX_PARALLELISM:-2}"
-DOCKER_COMPOSE_BUILD_RETRIES=${DOCKER_COMPOSE_BUILD_RETRIES:-5}
-BUILDER_NAME="${BUILDER_NAME:-builder-with-max-parallelism}"
 BUILDER_CONF="${BUILDER_CONF:-/tmp/${BUILDER_NAME}.toml}"
+BUILDER_MAX_PARALLELISM="${BUILDER_MAX_PARALLELISM:-2}"
+BUILDER_NAME="${BUILDER_NAME:-builder-with-max-parallelism}"
+BUILDX_IMAGE="${BUILDX_IMAGE:-moby/buildkit:v0.34.0}" # https://hub.docker.com/r/moby/buildkit/tags
+DOCKER_COMPOSE_BUILD_RETRIES=${DOCKER_COMPOSE_BUILD_RETRIES:-5}
+BUILD_JOBS=${BUILD_JOBS:-4}
 
 export DOCKER_DEFAULT_PLATFORM=linux/amd64
 
@@ -17,7 +18,7 @@ docker_compose_build() {
 
     while :; do
         docker_compose_build_ec=0
-        docker compose --progress plain "$@" || docker_compose_build_ec="$?"
+        docker compose --progress plain "$@" --build-arg "BUILD_JOBS=${BUILD_JOBS}" || docker_compose_build_ec="$?"
 
         if [ "${docker_compose_build_ec}" = 0 ]; then
             break

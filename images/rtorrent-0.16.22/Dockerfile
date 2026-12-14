@@ -12,6 +12,7 @@ ARG RUTORRENT_VERSION="5.3.12"
 ARG LIBTORRENT_URL="https://github.com/rakshasa/rtorrent/releases/download/v${RTORRENT_VERSION}/libtorrent-${RTORRENT_VERSION}.tar.gz"
 ARG RTORRENT_URL="https://github.com/rakshasa/rtorrent/releases/download/v${RTORRENT_VERSION}/rtorrent-${RTORRENT_VERSION}.tar.gz"
 ARG RUTORRENT_URL="https://github.com/Novik/ruTorrent/archive/refs/tags/v${RUTORRENT_VERSION}.zip"
+ARG BUILD_JOBS
 
 COPY --from=toolbox \
     /usr/local/bin/apt_install.sh \
@@ -36,8 +37,8 @@ RUN --mount=type=cache,id=rtorrent_var_cache_apt,target=/var/cache/apt,sharing=p
             --enable-aligned \
             --disable-instrumentation \
             --enable-udns && \
-        make -j "$(nproc)" CXXFLAGS="-w -O3 -flto -Werror=odr -Werror=lto-type-mismatch -Werror=strict-aliasing" && \
-        make -j "$(nproc)" install && \
+        make -j ${BUILD_JOBS} CXXFLAGS="-w -O3 -flto -Werror=odr -Werror=lto-type-mismatch -Werror=strict-aliasing" && \
+        make install && \
     echo "=> Build and install rTorrent ${RTORRENT_VERSION} from sources" && \
         cd /root && \
         wget.sh "${RTORRENT_URL}" && \
@@ -45,8 +46,8 @@ RUN --mount=type=cache,id=rtorrent_var_cache_apt,target=/var/cache/apt,sharing=p
         cd "/var/tmp/rtorrent-${RTORRENT_VERSION}" && \
         autoreconf --install && \
         ./configure --with-xmlrpc-tinyxml2 && \
-        make -j "$(nproc)" CXXFLAGS="-w -O3 -flto -Werror=odr -Werror=lto-type-mismatch -Werror=strict-aliasing" && \
-        make -j "$(nproc)" install && \
+        make -j ${BUILD_JOBS} CXXFLAGS="-w -O3 -flto -Werror=odr -Werror=lto-type-mismatch -Werror=strict-aliasing" && \
+        make install && \
     echo "=> Get RuTorrent ${RUTORRENT_VERSION}" && \
         cd /root && \
         wget.sh "${RUTORRENT_URL}" && \

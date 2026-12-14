@@ -12,6 +12,8 @@ ARG UTORRENT_WEBUI_URL="http://pr.apps.bittorrent.com/client-webui/3.5/utorrent-
 ARG APP_DIR="/opt/utorrent"
 ARG OPENSSL_VERSION="1.0.2u"
 
+ARG BUILD_JOBS
+
 COPY --from=toolbox \
     /usr/local/bin/apt_install.sh \
     /usr/local/bin/wget.sh \
@@ -29,7 +31,7 @@ RUN --mount=type=cache,id=utorrent_var_cache_apt,target=/var/cache/apt,sharing=p
         cd "/var/tmp/openssl-${OPENSSL_VERSION}" && \
         echo "OPENSSL_1.0.0 { global: *; };" > /openssl.ld && \
         ./config shared -Wl,--version-script=/openssl.ld && \
-        make -j "$(nproc)" && \
+        make -j ${BUILD_JOBS} && \
         make install && \
     echo "=> Install uTorrent" && \
         cd /root && \

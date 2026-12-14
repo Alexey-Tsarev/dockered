@@ -37,7 +37,7 @@ build_images:
   rules:
     - if: $BUILD_IMAGES == "1"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-#      when: manual
+      #when: manual
 
 
 push_images:
@@ -76,5 +76,5 @@ push_github:
   tags:
     - docker
   rules:
-#    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    #- if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "master"

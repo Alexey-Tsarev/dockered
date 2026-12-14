@@ -11,6 +11,7 @@ FROM alexeytsarev/debian:13 AS builder
 
 ARG SLIPSTREAM_URL
 ARG SLIPSTREAM_VERSION
+ARG BUILD_JOBS
 ARG CLEAN
 
 COPY --from=toolbox \
@@ -48,7 +49,7 @@ RUN --mount=type=cache,id=slipstream_var_cache_apt,target=/var/cache/apt,sharing
     echo "=> Git submodule update" && \
         git submodule update --init --recursive && \
     echo "=> Build Rust binaries" && \
-        cargo build --release -p slipstream-server -p slipstream-client && \
+        cargo build --release --jobs "${BUILD_JOBS:-$(nproc)}" -p slipstream-server -p slipstream-client && \
     echo "=> Copy binaries" && \
         cp -av target/release/slipstream-server target/release/slipstream-client /var/tmp
 

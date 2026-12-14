@@ -8,8 +8,9 @@ ARG APP_SHORT
 ARG APP_SRC_URL
 ARG APP_VERSION
 ARG CONFIGURE_OPTS
-ARG OPENSSL_VERSION="4.1.0"
+ARG OPENSSL_VERSION="4.1.1"
 ARG PKGS_BUILDTIME
+ARG BUILD_JOBS
 
 COPY --from=toolbox \
     /usr/local/bin/apt_install.sh \
@@ -61,7 +62,7 @@ RUN --mount=type=cache,id=${APP_NAME}_var_cache_apt,target=/var/cache/apt,sharin
             --with-stream_ssl_preread_module \
             --with-threads \
             ${CONFIGURE_OPTS} && \
-        make -j $(nproc) && \
+        make -j ${BUILD_JOBS} && \
     echo "=> Install: ${APP_NAME}" && \
         make install && \
     echo "=> Fix: rmdir /opt/${APP_SHORT}/logs" && \

@@ -5,6 +5,7 @@ FROM golang:1.27-trixie AS builder
 ARG APP_NAME="soar"
 ARG APP_URL="https://github.com/getlantern/soar.git"
 ARG APP_VERSION="0.2.6"
+ARG BUILD_JOBS
 ARG CLEAN
 
 RUN --mount=type=cache,id=${APP_NAME}_go_pkg_mod,target=/go/pkg/mod,sharing=private \
@@ -31,7 +32,7 @@ RUN --mount=type=cache,id=${APP_NAME}_go_pkg_mod,target=/go/pkg/mod,sharing=priv
     echo "=> Git log" && \
         git log -n 1 --pretty=format:"%ci %h%d %s" && echo && \
     echo "=> Build binary" && \
-        CGO_ENABLED=0 go build -v -trimpath -ldflags="-s -w" -o /usr/local/bin/soar-server ./cmd/soar-server && \
+        CGO_ENABLED=0 go build -p "${BUILD_JOBS:-$(nproc)}" -v -trimpath -ldflags="-s -w" -o /usr/local/bin/soar-server ./cmd/soar-server && \
     echo "=> Built binary" && \
         ls -lh /usr/local/bin/soar-server
 

@@ -5,14 +5,13 @@ FROM alexeytsarev/debian:13
 
 # https://github.com/transmission/transmission/releases
 ARG TRANSMISSION_VERSION="4.1.3"
-
 ARG TRANSMISSION_URL="https://github.com/transmission/transmission.git"
 
 ARG APP_DIR_TRANSMISSION="/opt/transmission"
 ARG APP_DIR_FLOOD="/opt/flood"
-
 ARG TMP_PACKAGES="git cmake build-essential libcurl4-openssl-dev libssl-dev python-is-python3"
 
+ARG BUILD_JOBS
 ARG CLEAN
 
 COPY --from=toolbox \
@@ -52,10 +51,10 @@ RUN --mount=type=cache,id=transmission_var_cache_apt,target=/var/cache/apt,shari
     echo "=> Git submodule update" && \
         git submodule update --init --recursive && \
     echo "=> Generate build files" && \
-        cmake -B build -DCMAKE_BUILD_TYPE=Release && \
+        cmake -B build -DCMAKE_BUILD_TYPE=Release -DENABLE_TESTS=OFF && \
     echo "=> Build transmission" && \
         cd build && \
-        cmake --build . --parallel && \
+        cmake --build . -j ${BUILD_JOBS} && \
     echo "=> Install transmission" && \
         cmake --install . && \
     echo "=> Where transmission" && \

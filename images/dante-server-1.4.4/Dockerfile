@@ -11,6 +11,7 @@ FROM alexeytsarev/debian:13 AS builder
 
 ARG DANTE_VERSION
 ARG DANTE_URL
+ARG BUILD_JOBS
 
 COPY --from=toolbox \
     /usr/local/bin/apt_install.sh \
@@ -31,8 +32,8 @@ RUN --mount=type=cache,id=dante_var_cache_apt,target=/var/cache/apt,sharing=priv
     echo "=> Build dante" && \
         cd /root/dante-${DANTE_VERSION} && \
         ./configure && \
-        make -j "$(nproc)" && \
-        make -j "$(nproc)" install
+        make -j ${BUILD_JOBS} && \
+        make install
 
 FROM alexeytsarev/debian:13
 

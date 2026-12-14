@@ -8,6 +8,7 @@ FROM alexeytsarev/debian:13 AS builder
 
 ARG MPD_VERSION
 ARG MPD_URL
+ARG BUILD_JOBS
 
 COPY --from=toolbox \
     /usr/local/bin/apt_install.sh \
@@ -31,7 +32,7 @@ RUN --mount=type=cache,id=mpd_var_cache_apt,target=/var/cache/apt,sharing=privat
         cd "MPD-${MPD_VERSION}" && \
         ls -l && \
         meson setup builddir -Dcurl=enabled && \
-        ninja -C builddir && \
+        ninja -C builddir -j "${BUILD_JOBS}" && \
         ninja -C builddir install
 
 FROM alexeytsarev/debian:13

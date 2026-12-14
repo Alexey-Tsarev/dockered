@@ -6,6 +6,7 @@ FROM alexeytsarev/debian:11-base AS builder
 ARG APP_VERSION="3.1.0"
 ARG RE_SRC_URL="https://github.com/baresip/re/archive/refs/tags/v${APP_VERSION}.zip"
 ARG BARESIP_SRC_URL="https://github.com/baresip/baresip/archive/refs/tags/v${APP_VERSION}.zip"
+ARG BUILD_JOBS
 
 COPY --from=toolbox \
     /usr/local/bin/apt_install.sh \
@@ -36,13 +37,13 @@ RUN --mount=type=cache,id=baresip_var_cache_apt,target=/var/cache/apt,sharing=pr
     echo "=> Build re" && \
         cd /var/tmp/re-${APP_VERSION} && \
         cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -B build -DCMAKE_BUILD_TYPE=Release && \
-        cmake --build build -j && \
+        cmake --build build -j ${BUILD_JOBS} && \
         cmake --install build && \
         ldconfig && \
     echo "=> Build baresip" && \
         cd /var/tmp/baresip-${APP_VERSION} && \
         cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr -B build -DCMAKE_BUILD_TYPE=Release && \
-        cmake --build build -j && \
+        cmake --build build -j ${BUILD_JOBS} && \
         cmake --install build
 
 #FROM alexeytsarev/debian:11-base

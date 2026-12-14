@@ -6,6 +6,7 @@ FROM alexeytsarev/debian:12 AS builder
 # https://github.com/stickz/rtorrent/releases
 ARG RTORRENT_VERSION="7.2-0.9.8-0.13.8"
 ARG RTORRENT_URL="https://github.com/stickz/rtorrent/archive/refs/tags/v${RTORRENT_VERSION}.zip"
+ARG BUILD_JOBS
 
 COPY --from=toolbox \
     /usr/local/bin/apt_install.sh \
@@ -26,13 +27,13 @@ RUN --mount=type=cache,id=rtorrent_var_cache_apt,target=/var/cache/apt,sharing=p
         cd "/var/tmp/rtorrent-${RTORRENT_VERSION}/libtorrent" && \
         ./autogen.sh && \
         ./configure --enable-aligned --disable-instrumentation && \
-        make -j "$(nproc)" && \
+        make -j ${BUILD_JOBS} && \
         make install && \
     echo "=> Build and install rTorrent ${RTORRENT_VERSION} from sources" && \
         cd "/var/tmp/rtorrent-${RTORRENT_VERSION}/rtorrent" && \
         ./autogen.sh && \
         ./configure --with-xmlrpc-tinyxml2 && \
-        make -j "$(nproc)" && \
+        make -j ${BUILD_JOBS} && \
         make install && \
     echo "=> Clean" && \
         clean_and_keep.sh
