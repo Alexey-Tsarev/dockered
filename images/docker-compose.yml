@@ -722,12 +722,12 @@ services:
       args:
         - APP_NAME=nginx-mainline
         - APP_SHORT=nginx
-        - APP_SRC_URL=https://nginx.org/download/nginx-1.31.8.tar.gz
-        - APP_VERSION=1.31.8
+        - APP_SRC_URL=https://nginx.org/download/nginx-1.31.11.tar.gz
+        - APP_VERSION=1.31.11
       tags:
         - alexeytsarev/nginx:mainline
 
-    image: alexeytsarev/nginx:1.31.8
+    image: alexeytsarev/nginx:1.31.11
     container_name: nginx-mainline
     restart: unless-stopped
 
@@ -762,12 +762,12 @@ services:
       args:
         - APP_NAME=nginx-stable
         - APP_SHORT=nginx
-        - APP_SRC_URL=https://nginx.org/download/nginx-1.30.6.tar.gz
-        - APP_VERSION=1.30.6
+        - APP_SRC_URL=https://nginx.org/download/nginx-1.30.9.tar.gz
+        - APP_VERSION=1.30.9
       tags:
         - alexeytsarev/nginx:stable
 
-    image: alexeytsarev/nginx:1.30.6
+    image: alexeytsarev/nginx:1.30.9
     container_name: nginx-stable
     restart: unless-stopped
 
