@@ -513,6 +513,14 @@ services:
   # End debian
 
 
+  # deploy
+  deploy:
+    build: deploy
+
+    image: alexeytsarev/deploy:latest
+  # End deploy
+
+
   # dnscrypt-proxy
   dnscrypt-proxy:
     build: dnscrypt-proxy-2.1.18

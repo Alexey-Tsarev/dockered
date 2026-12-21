@@ -36,7 +36,7 @@ RUN --mount=type=cache,id=${APP_NAME}_go_pkg_mod,target=/go/pkg/mod,sharing=priv
     echo "=> Built binary" && \
         ls -lh /usr/local/bin/soar-server
 
-FROM scratch AS runtime
+FROM scratch
 
 COPY --from=builder /usr/local/bin/soar-server /soar-server
 
