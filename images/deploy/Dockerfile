@@ -9,3 +9,6 @@ FROM ghcr.io/helmfile/helmfile:v1.9.0
 COPY --from=nelm \
     /usr/local/bin/nelm \
     /usr/local/bin/
+
+ENTRYPOINT []
+CMD ["/bin/bash"]
